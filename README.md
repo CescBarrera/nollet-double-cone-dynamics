@@ -38,6 +38,7 @@ Includes the previous model and extends it to:
 | `nollet-double-cone-extended.pdf` | Extended study (in Catalan) |
 | `original/main.tex` | LaTeX source of the original study |
 | `extended/main.tex` | LaTeX source of the extended study |
+| `extended/estabilitat_3d.py` | Variational matrix of the symmetric branch with two adhering contacts (Section 13.4), with the nonlinear check (Python 3, `numpy`, `scipy`) |
 
 ## Building the PDFs
 
