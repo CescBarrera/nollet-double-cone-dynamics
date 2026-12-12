@@ -192,7 +192,7 @@
 \pagenumbering{roman}
 \section*{Resum}
 \addcontentsline{toc}{section}{Resum}
-El doble con de Nollet és un sistema clàssic de mecànica en què un cos pot avançar cap a la part més alta d'unes guies divergents mentre el seu centre de masses baixa. El fenomen s'explica per la geometria dels contactes i no contradiu la conservació de l'energia. Aquest treball desenvolupa primer la geometria exacta i la dinàmica ideal del doble con sobre dues guies rectes, simètriques i inclinades, i generalitza després el perfil cònic a un cos de revolució simètric descrit per una funció radial arbitrària $f(|y|)$.
+El doble con de Nollet és un sistema clàssic de mecànica en què un cos pot avançar cap a la part més alta d'unes guies divergents mentre el seu centre de masses baixa. El fenomen s'explica per la geometria dels contactes i no contradiu la conservació de l'energia. Aquest treball desenvolupa primer la geometria analítica (sense aproximacions dins del model idealitzat) i la dinàmica ideal del doble con sobre dues guies rectes, simètriques i inclinades, i generalitza després el perfil cònic a un cos de revolució simètric descrit per una funció radial arbitrària $f(|y|)$.
 
 Per al perfil general s'obtenen la parametrització de la trajectòria del centre de masses, el criteri local d'ascens i descens, les condicions de tangència regular i la classificació dels extrems del potencial segons la curvatura del perfil. Es demostra que, per a perfils suaus estrictament còncaus en el semiperfil, pot existir com a màxim un punt d'altura estacionària i que, si existeix, és un màxim. També es formula el problema invers de reconstrucció del perfil a partir d'una pendent de trajectòria prescrita i es calcula el tensor d'inèrcia per a distribucions de massa axisimètriques.
 
@@ -212,7 +212,7 @@ Finalment, s'estén el model a sis graus de llibertat mitjançant la funció de 
 % ------------------------------------------------------------------
 \section{Introducció i plantejament del problema}
 
-El doble con de Nollet és un exemple clàssic de mecànica en què el moviment aparent del cos pot induir a una interpretació equivocada. Quan es col·loca sobre dues guies que divergeixen en el sentit del moviment, el cos pot desplaçar-se cap a una zona més elevada de les guies i, alhora, fer baixar el seu centre de masses. La clau és que el punt de contacte s'acosta progressivament als extrems cònics i el radi efectiu de rodatge disminueix. Aquest problema s'ha tractat des de perspectives geomètriques i dinàmiques en la bibliografia especialitzada \cite{cortes2011,gandhi2005}.
+El doble con de Nollet és un exemple clàssic de mecànica en què el moviment aparent del cos pot induir a una interpretació equivocada. Quan es col·loca sobre dues guies que divergeixen en el sentit del moviment, el cos pot desplaçar-se cap a una zona més elevada de les guies i, alhora, fer baixar el seu centre de masses. La clau és que el punt de contacte s'acosta progressivament als extrems cònics i el radi efectiu de rodatge disminueix. Aquest problema s'ha tractat des de perspectives geomètriques i dinàmiques en la bibliografia especialitzada \cite{cortes2011,gandhi2005,gallitto2011,balta2002}. El tractament de les lligadures amb multiplicadors i de la dinàmica del sòlid rígid segueix el plantejament estàndard de la mecànica analítica \cite{goldstein}.
 
 \begin{figure}[H]
   \centering
@@ -238,7 +238,7 @@ S'adopta un sistema cartesià $(x,y,z)$ en què $z$ és vertical i positiu cap a
   \bigl(u,\,\pm u\tan\beta,\,u\tan\theta\bigr),
   \label{eq:rails}
 \end{equation}
-on $\beta$ és el semiangle de divergència de les guies i $\theta$ n'és la inclinació respecte de l'horitzontal. Aquesta convenció coincideix amb la de la figura 1: $\theta$ és l'angle que forma una guia amb l'horitzontal en la vista lateral, mentre que $\beta$ mesura la seva divergència respecte de l'eix de simetria en la vista frontal. Es consideren semirectes amb $u\geq0$. El paràmetre $u$ coincideix amb la coordenada horitzontal del punt de contacte sobre cada guia.
+on $\beta$ és el semiangle de divergència de les guies i $\theta$ n'és la inclinació respecte de l'horitzontal. Aquesta convenció coincideix amb la de la figura 1: $\theta$ és l'angle que forma una guia amb l'horitzontal en la vista lateral, mentre que $\beta$ mesura la seva divergència respecte de l'eix de simetria en la vista en planta (des de dalt), és a dir, és l'angle que forma la projecció de cada guia sobre el pla horitzontal. Es consideren semirectes amb $u\geq0$. El paràmetre $u$ coincideix amb la coordenada horitzontal del punt de contacte sobre cada guia.
 
 El doble con està format per dos cons circulars rectes, idèntics i units per la base. El radi màxim és $R_0$ i l'angle entre una generatriu i l'eix de simetria és $\alpha$. La seva longitud axial total és $2H$, amb
 \begin{equation}
@@ -281,7 +281,10 @@ $z_{\CM}$ & Altura del centre de masses.\\
 $A$ & Producte geomètric $A=\tan\beta\tan\alpha$.\\
 $\delta$ & Angle auxiliar definit per $\sin\delta=A\cos\theta$.\\
 $\eta,\zeta$ & Components adimensionals del vector del centre de masses al contacte.\\
-$\rho_c$ & Radi de la secció al contacte i distància del centre de masses al contacte.\\
+$\rho_c$ & Radi de la secció del con que toca la guia (distància, en el pla transversal $(x,z)$, de l'eix al contacte).\\
+$D(x)$ & $R_0-Ax$: radi de la secció situada a la coordenada axial $y=x\tan\beta$; $D=(1+\eta A)\rho_c$.\\
+$a$ & Acceleració horitzontal del centre de masses, $a=\ddot x$.\\
+$\ell_x,\ell_\chi$ & Coeficients de la lligadura de rodatge en les equacions amb multiplicador.\\
 $\kappa$ & Factor de normalització de la direcció de les guies.\\
 $\Delta$ & Factor geomètric $\Delta=\eta\tan\theta-\zeta$.\\
 $N,T$ & Mòduls de la normal i de la tracció tangencial a cada contacte.\\
@@ -394,9 +397,9 @@ Substituint aquesta relació a \eqref{eq:rho-contact-xr} i aïllant el radi de c
   \label{eq:rho-effective}
 \end{equation}
 \end{samepage}
-Aquesta és la distància entre el centre de masses i el punt de contacte en el pla $(x,z)$, i no s'ha de confondre amb $R_0-Ax$, que correspon a l'expressió abans d'eliminar la coordenada $x_r$ del contacte.
+És el mateix radi $\rho_c$ de \eqref{eq:rho-contact-xr}, ara expressat en funció de $x$: el radi de la secció que toca la guia, que coincideix amb la distància, en el pla transversal $(x,z)$, entre l'eix del con i el contacte (no amb la distància tridimensional entre el centre de masses i el contacte). No s'ha de confondre amb $D(x):=R_0-Ax$, que és el radi d'una altra secció, la situada a la coordenada axial $y=x\tan\beta$; tots dos es relacionen per $D=(1+\eta A)\rho_c$.
 
-\subsection{Trajectòria exacta del centre de masses}
+\subsection{Trajectòria del centre de masses}
 
 Com que $z_r=x_r\tan\theta$ i $z_r-z=\zeta\rho_c$, l'altura del centre de masses és
 \begin{equation}
@@ -575,7 +578,7 @@ El temps transcorregut entre $x_0$ i $x$ es calcula amb
 \end{equation}
 Per a paràmetres generals, aquesta integral es pot avaluar numèricament. L'expressió energètica \eqref{eq:velocity-general} és la forma més general i evita suposar que el cos parteix necessàriament del repòs.
 
-\subsection{Límits geomètrics i comportament asimptòtic}
+\subsection{Límits geomètrics i comportament asimptòtic}\label{sec:limits-geometrics}
 
 El radi de contacte s'anul·la quan
 \begin{equation}
@@ -635,7 +638,7 @@ Amb les coordenades generalitzades $q_1=x$ i $q_2=\chi$, el Lagrangià és
   +\frac12I_y\dot\chi^2-U(x).
   \label{eq:lagrangian-free}
 \end{equation}
-Definim $D(x)=R_0-Ax$ i $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqref{eq:rolling-constraint} es pot escriure com
+Fem servir $D(x)=R_0-Ax$ i definim $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqref{eq:rolling-constraint} es pot escriure com
 \begin{equation}
   B\,\dd x-D(x)\,\dd\chi=0.
   \label{eq:nonholonomic-form}
@@ -646,9 +649,9 @@ Definim $D(x)=R_0-Ax$ i $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqr
 Les equacions de Lagrange amb multiplicador $\lambda$ són
 \begin{equation}
   \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial\dot q_i}\right)
-  -\frac{\partial L}{\partial q_i}=\lambda a_i,
+  -\frac{\partial L}{\partial q_i}=\lambda \ell_i,
 \end{equation}
-on $a_x=B$ i $a_\chi=-D(x)$. Per a la coordenada de gir,
+on $\ell_x=B$ i $\ell_\chi=-D(x)$ (s'usa $\ell_i$ per no confondre aquests coeficients amb l'acceleració $a$ ni amb el paràmetre geomètric $A$). Per a la coordenada de gir,
 \begin{equation}
   I_y\ddot\chi=-\lambda D(x).
   \label{eq:lagrange-chi}
@@ -663,9 +666,9 @@ Derivant la lligadura de rodatge,
   \ddot\chi=B\frac{\ddot{x}D(x)+A\dot{x}^{\,2}}{D(x)^2}.
   \label{eq:chi-acceleration}
 \end{equation}
-Substituint \eqref{eq:chi-acceleration} a \eqref{eq:lagrange-chi} i després a \eqref{eq:lagrange-x}, s'obté exactament l'equació \eqref{eq:acceleration}. Això confirma la consistència entre el tractament amb energia i el tractament amb multiplicadors dins de les hipòtesis del model.
+Substituint \eqref{eq:chi-acceleration} a \eqref{eq:lagrange-chi} i després a \eqref{eq:lagrange-x}, s'obté l'equació \eqref{eq:acceleration}. Això és una comprovació de coherència interna entre el tractament amb energia i el tractament amb multiplicadors, vàlida només dins de les hipòtesis del model; no és una validació experimental.
 
-El multiplicador també permet identificar el parell generalitzat associat a la lligadura: $Q_\chi=\lambda a_\chi=-\lambda D$. Si es defineix una força tangencial equivalent $F_{\mathrm{rod}}$ mitjançant el parell $Q_\chi=F_{\mathrm{rod}}\rho_c$, aleshores
+El multiplicador també permet identificar el parell generalitzat associat a la lligadura: $Q_\chi=\lambda \ell_\chi=-\lambda D$. Si es defineix una força tangencial equivalent $F_{\mathrm{rod}}$ mitjançant el parell $Q_\chi=F_{\mathrm{rod}}\rho_c$, aleshores
 \begin{equation}
   F_{\mathrm{rod}}=-\lambda(1+\eta A).
   \label{eq:equivalent-force}
@@ -726,8 +729,11 @@ Per resoldre aquest sistema introduïm
 \end{equation}
 Amb les expressions $\eta=\sin(\theta-\delta)$ i $\zeta=-\cos(\theta-\delta)$, es comprova que
 \begin{equation}
-  \Delta=\frac{\cos\delta}{\cos\theta}>0.
+  \Delta=\sin(\theta-\delta)\tan\theta+\cos(\theta-\delta)
+  =\frac{\sin(\theta-\delta)\sin\theta+\cos(\theta-\delta)\cos\theta}{\cos\theta}
+  =\frac{\cos\delta}{\cos\theta}>0,
 \end{equation}
+on s'ha fet servir $\cos(a-b)=\cos a\cos b+\sin a\sin b$ amb $a=\theta$ i $b=\theta-\delta$.
 Aïllant les dues forces de les equacions \eqref{eq:newton-x-friction} i \eqref{eq:newton-z-friction}, obtenim
 \begin{align}
   \boxed{
@@ -775,7 +781,7 @@ sempre que es mantinguin els dos contactes. En general, el màxim de \eqref{eq:m
     =\kappa\cos\alpha\,|\eta|.
     \label{eq:mu-critical-limit}
   \end{equation}
-  Amb la mateixa hipòtesi asimptòtica, també es pot comprovar el comportament de la
+  Amb la mateixa hipòtesi asimptòtica, s'obté també el comportament de la
   reacció normal. Substituint $\ddot{x}\to0$ a l'expressió (\ref{eq:normal-force-friction}),
   s'obté
   \[
@@ -801,7 +807,7 @@ sempre que es mantinguin els dos contactes. En general, el màxim de \eqref{eq:m
 
 \subsubsection*{Relació amb el multiplicador de Lagrange}
 
-Es pot comprovar la coherència amb el tractament anterior. El vector de posició del centre de masses a cada punt de contacte és
+Comprovem ara la coherència amb el tractament anterior. El vector de posició del centre de masses a cada punt de contacte és
 \begin{equation}
   \mathbf r_{\pm}=\bigl(\eta\rho_c,\,\pm x_r\tan\beta,\,\zeta\rho_c\bigr).
 \end{equation}
@@ -822,6 +828,25 @@ Aquesta relació mostra explícitament per què $F_{\mathrm{rod}}$ no s'ha de co
 \begin{resultatbox}
   \textbf{Resultat sobre el fregament.} Dins del model de contacte lineal simètric, les equacions \eqref{eq:normal-force-friction} i \eqref{eq:tangential-force-friction} determinen les forces locals als dos rails, i \eqref{eq:mu-required} dona el coeficient estàtic que exigeix cada posició. Per a un valor numèric cal fixar els angles i les condicions inicials i maximitzar aquesta demanda al llarg del recorregut.
 \end{resultatbox}
+
+\subsection{Exemple numèric}\label{sec:exemple-numeric}
+
+Per donar ordres de magnitud, considerem un joc de paràmetres semblant al d'un aparell de demostració (valors il·lustratius, no mesurats): $R_0=\ensuremath{3\,\mathrm{cm}}$, semilongitud de cada con $H=\ensuremath{7{,}5\,\mathrm{cm}}$ (és a dir, $\tan\alpha=R_0/H=0{,}4$, $\alpha\simeq21{,}8^\circ$), $\beta=15^\circ$ i $\theta=3^\circ$. Amb aquests valors,
+\[
+  A=\tan\beta\tan\alpha\simeq0{,}1072,\qquad
+  \delta\simeq6{,}14^\circ,\qquad
+  s=\tan(\theta-\delta)\simeq-0{,}0549,
+\]
+de manera que $\tan\theta\simeq0{,}052<A$ i el centre de masses baixa mentre el cos avança. A més, $\eta\simeq-0{,}0549$, $\zeta\simeq-0{,}9985$, $\kappa\simeq1{,}037$, $x_{\mathrm{crit}}=R_0/A\simeq\ensuremath{28{,}0\,\mathrm{cm}}$ i $x_{\min}=-\eta R_0\simeq\ensuremath{1{,}6\,\mathrm{mm}}$.
+
+Si el cos es deixa anar des del repòs a $x_0=x_{\min}$, les equacions \eqref{eq:velocity-release}, \eqref{eq:acceleration} i \eqref{eq:mu-required}, avaluades numèricament sobre tot l'interval $[x_0,x_{\mathrm{crit}})$, donen:
+\begin{itemize}
+  \item el coeficient requerit comença en $\mu_{s,\mathrm{req}}(x_0)\simeq0{,}012$, assoleix el màxim $\mu_{s,\mathrm{crit}}\simeq0{,}090$ a $x\simeq0{,}80\,x_{\mathrm{crit}}$ (on el cos ja frena, $\ddot x\simeq\ensuremath{-0{,}38\,\mathrm{m/s^2}}$) i tendeix al valor límit $\kappa\cos\alpha\,|\eta|\simeq0{,}053$ de \eqref{eq:mu-critical-limit};
+  \item la normal a cada contacte es manté gairebé constant, entre $0{,}538\,Mg$ i $0{,}543\,Mg$, de manera que no hi ha perill de pèrdua de contacte;
+  \item la velocitat horitzontal màxima és $\dot x\simeq\ensuremath{0{,}26\,\mathrm{m/s}}$, a $x\simeq\ensuremath{13{,}7\,\mathrm{cm}}$, i el cos triga uns \ensuremath{0{,}87\,\mathrm{s}} a arribar a $x_{\mathrm{crit}}/2$;
+  \item fins a $x=0{,}9\,x_{\mathrm{crit}}$ el centre de masses baixa uns \ensuremath{13{,}7\,\mathrm{mm}} mentre el punt de contacte puja uns \ensuremath{13{,}2\,\mathrm{mm}} al llarg de les guies (pujada calculada a l'abscissa del contacte, $x_r$ passa de 0 a $25{,}2$\,cm).
+\end{itemize}
+Com que els coeficients de fregament estàtic habituals entre fusta o metall i una guia metàl·lica són clarament superiors a $0{,}09$, el model prediu rodatge sense lliscament en aquest cas. L'exemple també il·lustra l'observació anterior: el màxim de la demanda de fregament no és al final del recorregut.
 
 % ------------------------------------------------------------------
 \section{Formulació hamiltoniana i espai de fases}
@@ -897,7 +922,7 @@ Un punt fix de l'espai de fases ha de satisfer simultàniament $\dot x=0$ i $\do
 % ------------------------------------------------------------------
 \section{Model cinemàtic de petites desviacions laterals}
 
-A continuació s'estudia una extensió simplificada en què el centre de masses presenta un petit desplaçament lateral $Y$ respecte del pla de simetria. Aquesta part no forma part de la solució exacta del moviment simètric: és un model cinemàtic aproximat per explorar com la diferència entre les velocitats de contacte pot induir un gir en planta.
+A continuació s'estudia una extensió simplificada en què el centre de masses presenta un petit desplaçament lateral $Y$ respecte del pla de simetria. Aquesta part no forma part de la solució analítica del moviment simètric: és un model cinemàtic heurístic per explorar com la diferència entre les velocitats de contacte pot induir un gir en planta.
 
 \subsection{Diferència de velocitats als contactes}
 
@@ -915,11 +940,11 @@ Si $\dot\chi$ és la velocitat angular de gir, les velocitats tangencials corres
 \end{equation}
 La diferència és
 \begin{equation}
-  \Delta v=v_R-v_L\simeq2\dot\chi Y\tan\alpha.
+  v_R-v_L\simeq2\dot\chi Y\tan\alpha.
 \end{equation}
-En un model de rodament diferencial, això condueix a la velocitat de guinyada aproximada
+Per analogia heurística amb un vehicle de tracció diferencial (dues rodes que no llisquen, separades una distància $2d$), això condueix a la velocitat de guinyada aproximada
 \begin{equation}
-  \dot\psi\simeq-\frac{\Delta v}{2d}
+  \dot\psi\simeq-\frac{v_R-v_L}{2d}
   =-\frac{\dot\chi\tan\alpha}{x\tan\beta}Y.
   \label{eq:yaw-rate}
 \end{equation}
@@ -978,7 +1003,7 @@ En aquesta aproximació s'identifica la rapidesa de rodatge amb la rapidesa hori
 Com que $K^2(X)>0$ dins del domini geomètric per als angles positius, el terme lineal té signe restaurador en aquest model. Això suggereix una tendència a oscil·lacions laterals petites, però no constitueix per si sol una demostració d'estabilitat del sòlid rígid complet.
 
 \begin{avisbox}
-  \textbf{Abast del model lateral.} Les expressions d'aquesta secció pressuposen petits desplaçaments, contactes simultanis a les dues guies i una descripció de tipus rodament diferencial. No incorporen la redistribució de les forces normals, possibles pèrdues de contacte ni tots els graus de llibertat d'orientació del cos. Per això, l'equació \eqref{eq:lateral-nonlinear} s'ha d'interpretar com un model cinemàtic reduït, no com una equació completa de Newton--Euler per al sistema tridimensional.
+  \textbf{Abast del model lateral.} Les expressions d'aquesta secció pressuposen petits desplaçaments, contactes simultanis a les dues guies i una descripció de tipus rodatge diferencial. No incorporen la redistribució de les forces normals, possibles pèrdues de contacte ni tots els graus de llibertat d'orientació del cos. Per això, l'equació \eqref{eq:lateral-nonlinear} s'ha d'interpretar com un model cinemàtic reduït i heurístic, no com una equació completa de Newton--Euler per al sistema tridimensional. En particular, l'analogia amb la tracció diferencial suposa que la guinyada la imposa la diferència de velocitats de contacte, com en un vehicle amb rodes que no llisquen; en el doble con, però, els dos contactes són sobre el mateix sòlid i la guinyada real resultaria de les equacions de moment angular amb les forces de contacte, que aquí no s'han escrit. Una comprovació mínima de coherència és dimensional: $K^2$ té unitats de $\mathrm{m}^{-2}$, com cal perquè $Y''+K^2Y=0$ sigui homogènia.
 \end{avisbox}
 
 % ------------------------------------------------------------------
@@ -1081,7 +1106,12 @@ Derivant \eqref{eq:general-X} i \eqref{eq:general-Z}, resulta
   Z_y&=\frac tb+f'(y)\cos\phi(y)+f(y)\sin\phi(y)\delta_y.
   \label{eq:general-Z-derivative}
 \end{align}
-En utilitzar la definició \eqref{eq:general-delta}, els termes que contenen $\delta_y$ es cancel·len en la combinació $Z_y-\tan\phi\,X_y$. Per tant,
+Calculem explícitament la combinació $Z_y-\tan\phi\,X_y$. Els termes en $\delta_y$ donen $f\delta_y(\sin\phi-\tan\phi\cos\phi)=0$, i els termes en $f'$ donen $f'(\cos\phi+\tan\phi\sin\phi)=f'/\cos\phi$. Queda
+\[
+ Z_y-\tan\phi\,X_y=\frac{t-\tan\phi}{b}+\frac{f'}{\cos\phi}
+ =\frac{1}{b\cos\phi}\Bigl[t\cos\phi-\sin\phi+b f'\Bigr].
+\]
+Amb $t=\tan\theta$ i $\phi=\theta-\delta$, $t\cos\phi-\sin\phi=\sin(\theta-\phi)/\cos\theta=\sin\delta/\cos\theta$, i per la definició \eqref{eq:general-delta}, $\sin\delta/\cos\theta=-bf'$. El claudàtor és, doncs, nul i $Z_y=\tan\phi\,X_y$. Per tant,
 \begin{equation}
   \boxed{
   \frac{\dd z_{\CM}}{\dd x}
@@ -1321,11 +1351,11 @@ El model cinemàtic de petites desviacions laterals de la secció anterior tamb�
 \end{equation}
 Per tant, la diferència de les velocitats tangencials és
 \begin{equation}
-  \Delta v\simeq-2f'(y)\dot\chi Y
+  v_R-v_L\simeq-2f'(y)\dot\chi Y
   =2m(y)\dot\chi Y.
   \label{eq:general-lateral-dv}
 \end{equation}
-En la mateixa aproximació de rodament diferencial utilitzada anteriorment, i mantenint $d\simeq X\tan\beta$ per a la semiseparació lateral de les guies, la velocitat de guinyada és
+En la mateixa aproximació heurística de rodatge diferencial utilitzada anteriorment, i mantenint $d\simeq X\tan\beta$ per a la semiseparació lateral de les guies, la velocitat de guinyada és
 \begin{equation}
   \dot\psi\simeq-\frac{m(y)\dot\chi}{X\tan\beta}Y.
   \label{eq:general-lateral-yaw}
@@ -1349,7 +1379,7 @@ i, per a desviacions petites amb $|Y'|\ll1$,
   \boxed{Y''+K_f^2(X)Y=0.}
   \label{eq:general-lateral-linear}
 \end{equation}
-Per a un perfil cònic, $m(y)=\tan\alpha$ i es recupera el coeficient de l'equació \eqref{eq:K}. Per a un cos general, la intensitat de l'efecte lateral varia amb la pendent local del perfil: si $m(y)>0$, el model lineal conserva un terme de signe restaurador; en un tram cilíndric, on $m(y)=0$, aquest mecanisme cinemàtic desapareix. Aquesta extensió no elimina les limitacions del model original: continua suposant contactes simultanis, desplaçaments petits i una aproximació de rodament diferencial, i no és una demostració d'estabilitat tridimensional del sòlid rígid.
+Per a un perfil cònic, $m(y)=\tan\alpha$ i es recupera el coeficient de l'equació \eqref{eq:K}. Per a un cos general, la intensitat de l'efecte lateral varia amb la pendent local del perfil: si $m(y)>0$, el model lineal conserva un terme de signe restaurador; en un tram cilíndric, on $m(y)=0$, aquest mecanisme cinemàtic desapareix. Aquesta extensió no elimina les limitacions del model original: continua suposant contactes simultanis, desplaçaments petits i una aproximació de rodatge diferencial, i no és una demostració d'estabilitat tridimensional del sòlid rígid.
 
 \subsection{Domini geomètric i comportament als extrems}
 
@@ -1458,9 +1488,17 @@ Com que $m'(y)>0$, la funció $m$ és estrictament creixent i, per tant, pot tal
  \qquad
  \delta_y=\frac{b\cos\theta\,m'(y)}{\sqrt{1-b^2m(y)^2\cos^2\theta}}>0.
 \]
-La pendent del centre de masses és $s=\tan(\theta-\delta)$. Mentre la tangència és regular, $\delta$ varia contínuament; per tant, $s$ disminueix estrictament amb $y$ sempre que $X_y>0$. En el punt $m=m_*$ tenim $\delta=\theta$ i $s=0$. A un costat del punt $s>0$ i a l'altre $s<0$. Així, $Z(x)$ passa d'augmentar a disminuir i presenta un màxim estricte.\end{proof}
+La pendent del centre de masses és $s=\tan(\theta-\delta)$. Mentre la tangència és regular, $\delta$ és contínua i estrictament creixent en $y$. Falta justificar que això implica que $s$ decreix estrictament com a funció de $x$, que és la variable del potencial. (i)~Com que $0<\theta<\pi/2$ i $0\leq\delta<\pi/2$, l'argument $\phi=\theta-\delta$ pertany a $(-\pi/2,\pi/2)$, on la tangent és estrictament creixent; per tant
+\[
+ \frac{\dd s}{\dd y}=-\sec^2(\theta-\delta)\,\delta_y<0 .
+\]
+(ii)~La hipòtesi $X_y>0$ diu que $y\mapsto x=X(y)$ és una bijecció contínua estrictament creixent del tram considerat sobre la seva imatge, amb inversa derivable de derivada $\dd y/\dd x=1/X_y>0$. (iii)~Per la regla de la cadena,
+\[
+ \frac{\dd s}{\dd x}=\frac{\dd s}{\dd y}\,\frac{1}{X_y}<0 .
+\]
+Així, $s$ decreix estrictament amb $x$ en tot el tram regular. Si $X_y$ s'anul·lés en algun punt, el pas~(ii) fallaria i la conclusió no estaria garantida: per això la hipòtesi $X_y>0$ és imprescindible. En el punt $m=m_*$ tenim $\delta=\theta$ i $s=0$. A un costat del punt $s>0$ i a l'altre $s<0$. Així, $Z(x)$ passa d'augmentar a disminuir i presenta un màxim estricte.\end{proof}
 
-La condició exacta d'existència del punt $y_*$ és que el perfil assoleixi la pendent crítica abans del final del tram admissible. Com que
+La condició necessària i suficient d'existència del punt $y_*$ és que el perfil assoleixi la pendent crítica abans del final del tram admissible. Com que
 \begin{equation}
  m_* = \frac{\tan\theta}{\tan\beta},
  \qquad
@@ -1496,6 +1534,10 @@ En el segon cas, la freqüència angular de les petites oscil·lacions longitudi
  \label{eq:freq-longitudinal}
 \end{equation}
 sempre que $M_{\mathrm{eff}}(x_*)>0$ i el règim de rodatge ideal es mantingui.
+
+\paragraph{Exemple numèric.} Per al perfil parabòlic $f(y)=R_0[1-(y/H)^2]$ de la secció anterior, amb $R_0=\ensuremath{3\,\mathrm{cm}}$, $H=\ensuremath{7{,}5\,\mathrm{cm}}$, $\beta=15^\circ$ i $\theta=3^\circ$, el punt estacionari és a $y_*\simeq\ensuremath{1{,}83\,\mathrm{cm}}$ ($x_*\simeq\ensuremath{6{,}8\,\mathrm{cm}}$). Allà $\delta=\theta$, $X_y(y_*)\simeq3{,}81$ i, amb $f''=-2R_0/H^2$, l'equació \eqref{eq:U-second-general} dona $U''(x_*)/M\simeq\ensuremath{-7{,}35\,\mathrm{s^{-2}}}$. Amb densitat uniforme, \eqref{eq:general-inertia-ratio} dona $I_y=\tfrac{8}{21}MR_0^2$ i $M_{\eff}(x_*)\simeq1{,}43\,M$. L'equilibri és, doncs, inestable, amb una taxa de creixement $\lambda=\sqrt{|U''|/M_{\eff}}\simeq\ensuremath{2{,}27\,\mathrm{s^{-1}}}$: una pertorbació longitudinal es multiplica per $e$ en uns \ensuremath{0{,}44\,\mathrm{s}}.
+
+\paragraph{Valors propis nuls.} Si $U''(x_*)=0$, la linealització no decideix l'estabilitat. En el model reduït d'una coordenada es pot resoldre amb el primer terme no nul del desenvolupament de Taylor, $U(x)-U(x_*)\simeq U^{(k)}(x_*)(x-x_*)^k/k!$ amb $k\geq3$: si $k$ és parell i $U^{(k)}(x_*)>0$, és un mínim estricte i l'equilibri és estable (Lyapunov, amb l'energia com a funció de Lyapunov); si $k$ és parell i $U^{(k)}(x_*)<0$, o si $k$ és senar, l'equilibri és inestable. El cas cònic amb $\tan\theta=A$ és el cas extrem: $U$ és constant, tots els punts són equilibris i hi ha un valor propi nul per a qualsevol ordre. Aleshores l'equilibri és neutre: una pertorbació de posició es manté, però una pertorbació de velocitat fa que el cos derivi a velocitat constant, de manera que no és asimptòticament estable. En la formulació tridimensional, els valors propis nuls de $K_r$ \eqref{eq:reduced-stiffness-3d} s'han de tractar igual, amb la reducció a la varietat central, i no es poden classificar només amb termes quadràtics.
 
 Aquesta conclusió té una conseqüència conceptual important: per a un sòlid de revolució globalment convex i suau, $f''\leq0$, els punts estacionaris no degenerats de l'altura són màxims, no mínims. Això descarta l'estabilitat longitudinal d'aquests punts en el model ideal. Un mínim longitudinal exigiria una regió local amb $f''>0$, que no és compatible amb la convexitat global estricta del sòlid en aquesta representació.
 
@@ -1587,7 +1629,7 @@ Si $\delta_d'(y)\geq0$, el perfil és còncau i el sòlid de revolució és comp
  X(y)=\frac{y}{b}-f(y)\sin\phi(y),\qquad
  Z(y)=\frac{ty}{b}+f(y)\cos\phi(y),
 \]
-amb la condició $Z_y=S(X)X_y$ i $\phi=\theta-\arcsin[-bf'(y)\cos\theta]$. En aquest cas apareix $f''$ a través de $\phi_y$ i s'obté un problema diferencial implícit. La fórmula explícita \eqref{eq:inverse-profile} és directament aplicable quan la pendent objectiu es parametriza per $y$; no s'ha de confondre amb una solució tancada per a qualsevol corba $Z_d(X)$.
+amb la condició $Z_y=S(X)X_y$ i $\phi=\theta-\arcsin[-bf'(y)\cos\theta]$. En aquest cas apareix $f''$ a través de $\phi_y$ i s'obté un problema diferencial implícit. La fórmula explícita \eqref{eq:inverse-profile} és directament aplicable quan la pendent objectiu es parametritza per $y$; no s'ha de confondre amb una solució tancada per a qualsevol corba $Z_d(X)$.
 
 \subsection{Disseny geomètric i disseny temporal}
 
@@ -1862,7 +1904,7 @@ Així, la matriu $W$ té almenys una direcció nul·la i, per a dos punts difere
 
 En el model simètric anterior s'ha imposat una distribució de forces compatible amb la simetria, cosa que selecciona una solució particular. Aquesta selecció és legítima mentre la simetria es mantingui exactament, però no s'ha d'extrapolar automàticament a una configuració tridimensional pertorbada. En particular, un únic valor de $\mu_{s,\mathrm{req}}$ calculat amb forces simètriques no substitueix la comprovació de factibilitat sobre totes les distribucions de forces admissibles.
 
-\subsection{Criteri de factibilitat del rodatge simultani}
+\subsection{Criteri de factibilitat del rodatge simultani}\label{sec:factibilitat}
 
 Sigui $\mathbf w_{\mathrm{req}}$ el torsor de forces i moments que cal transmetre per satisfer Newton--Euler en un instant. Definim el conjunt de repartiments admissibles
 \begin{equation}
@@ -1888,6 +1930,12 @@ Per a un coeficient comú $\mu$, el llindar crític es pot definir com
  \label{eq:mu-critical-feasibility}
 \end{equation}
 Aquesta definició separa dues preguntes: quina força total exigeix la dinàmica i com es reparteix entre els contactes. El problema de trobar $\mu_{\mathrm{crit}}$ es pot formular com un problema de cons de segon ordre (SOCP) (o aproximar amb cons polièdrics). Si les forces depenen de la història de deformació, cal substituir aquesta formulació rígida per una llei constitutiva de contacte.
+
+\paragraph{Exemple resolt.} Per a la branca simètrica del doble con de l'exemple numèric de la secció~\ref{sec:exemple-numeric}, el problema es redueix a una sola variable. Les solucions de $W(\mathbf F_+,\mathbf F_-)^T=\mathbf w_{\mathrm{req}}$ són la solució simètrica sense component tangencial transversal (la de les seccions anteriors) més una autotensió \eqref{eq:self-stress-forces} al llarg de $\mathbf d=\mathbf r_+-\mathbf r_-\parallel\mathbf e_y$. Per treballar amb una força, aquí s'escriu $\Delta\mathbf F_\pm=\pm\gamma\,\hat{\mathbf d}$, amb $\hat{\mathbf d}=\mathbf d/\|\mathbf d\|=\mathbf e_y$ (és a dir, el $\gamma$ d'aquest paràgraf és $\gamma\|\mathbf d\|$ en la notació de \eqref{eq:self-stress-forces}); $\gamma>0$ correspon a forces de les guies que estiren els dos contactes cap enfora. Si $\mathbf t_\pm$ és la tercera direcció del triedre de contacte ($\mathbf n_\pm$, $\mathbf e_\pm$, $\mathbf t_\pm=\mathbf n_\pm\times\mathbf e_\pm$), les components de $\mathbf e_y$ són $(\sin\alpha,\ \tan\beta/\kappa,\ t_y)\simeq(0{,}371,\ 0{,}258,\ -0{,}892)$, i el coeficient necessari a cada contacte és
+\[
+ \mu(\gamma)=\frac{\sqrt{(T_0+\gamma\tan\beta/\kappa)^2+(\gamma t_y)^2}}{N_0-\gamma\sin\alpha},
+\]
+on $N_0$ i $T_0$ són els valors simètrics. Minimitzant $\mu(\gamma)$ en cada posició (amb $N>0$) i prenent el màxim al llarg del recorregut, s'obté $\mu_{\mathrm{crit}}\simeq0{,}087$, a $x\simeq0{,}80\,x_{\mathrm{crit}}$, amb una autotensió petita, $\gamma\simeq+0{,}013\,Mg$. És lleugerament inferior al valor $0{,}090$ del repartiment simètric amb fregament només longitudinal: aquest últim és factible, però no és el repartiment que minimitza el fregament. Quin dels repartiments es realitza de debò no ho decideix el model rígid, sinó una llei de contacte.
 
 % ------------------------------------------------------------------
 \section{Estabilitat tridimensional, pertorbacions i bifurcacions}
@@ -1942,6 +1990,35 @@ La matriu fonamental $\Phi(t,t_0)$ transporta les pertorbacions inicials: $\delt
 
 Aquesta formulació permet incloure pertorbacions laterals, inclinacions de l'eix, guinyada i redistribució de càrrega. Tanmateix, per calcular $A(t)$ cal especificar el perfil $f$, la densitat, la geometria transversal de les guies i la llei de contacte. Per tant, aquí es dona la formulació general, no una solució numèrica universal.
 
+\subsection{Càlcul explícit per al doble con amb dos contactes adherents}\label{sec:estabilitat-3d-explicita}
+
+El marc anterior es pot aplicar de manera explícita al doble con de l'exemple numèric (secció~\ref{sec:exemple-numeric}: $R_0=\ensuremath{3\,\mathrm{cm}}$, $\tan\alpha=0{,}4$, $\beta=15^\circ$, $\theta=3^\circ$) en el mode de contacte en què \emph{tots dos contactes es mantenen i no llisquen}. La simplificació clau és el resultat \eqref{eq:two-point-instantaneous-axis}: en aquest mode la velocitat de qualsevol configuració, simètrica o no, és una rotació al voltant de la recta que uneix els dos contactes. El camí que segueix el cos queda, doncs, determinat geomètricament i no depèn ni de la rapidesa ni del repartiment de forces; la rapidesa només fixa com es recorre el camí, a través de la conservació de l'energia.
+
+\paragraph{Coordenades i restriccions.} La configuració geomètrica (el gir propi al voltant de l'eix no hi intervé, per la simetria de revolució) és $(X,Y,Z,\psi,\varphi)$, amb $\psi$ la guinyada i $\varphi$ la inclinació de l'eix, $Q=R_z(\psi)R_x(\varphi)$. Les dues condicions de tangència recta--con, escrites sense aproximacions (per a cada contacte: el punt de la superfície cònica és sobre la guia i la guia és tangent a la superfície; 8 equacions per a 8 incògnites), determinen $Y$, $Z$ i la posició dels dos contactes a partir de $(X,\varphi,\psi)$. Es fan servir $(\varphi,\psi)$ com a coordenades lliures i no $(Y,\psi)$ perquè el jacobià respecte de $(Y,Z)$ val $2\sin\alpha\,\zeta\cos\alpha\neq0$ al llarg de tota la branca, mentre que el de $(Z,\varphi)$ s'anul·la: a $x\simeq\ensuremath{4{,}0\,\mathrm{cm}}$, on $y_c=R_0\sin\alpha\cos\alpha$, les normals dels dos contactes passen per l'eix horitzontal transversal que conté el centre de masses i una inclinació $\varphi$ no altera les separacions a primer ordre.
+
+\paragraph{Equació variacional.} Amb $\boldsymbol\omega\parallel\mathbf r_+-\mathbf r_-$ i $\mathbf V=-\boldsymbol\omega\times\mathbf r_+$, i descomponent $\boldsymbol\omega=\dot\psi\,\mathbf e_z+\dot\varphi\,R_z\mathbf e_x+\dot\chi\,Q\mathbf e_y$, el camí compleix
+\[
+ \frac{\dd\varphi}{\dd X}=\frac{\dot\varphi}{V_X},\qquad
+ \frac{\dd\psi}{\dd X}=\frac{\dot\psi}{V_X},
+\]
+amb $\varphi=\psi=0$ (i $Y=0$) com a solució simètrica. La linealització dona $\boldsymbol\xi'=\mathsf A(X)\boldsymbol\xi$, $\boldsymbol\xi=(\varphi,\psi)$, que és la forma \eqref{eq:variational-equation} amb $X$ com a variable independent. $\mathsf A(X)$ s'ha calculat numèricament (diferències centrades, independents del pas entre $10^{-6}$ i $10^{-5}$) i s'ha comprovat que la velocitat lateral $V_Y/V_X$ coincideix, fins a la darrera xifra, amb la derivada de $Y(X,\varphi,\psi)$ al llarg del camí, és a dir, que la rotació al voltant de la recta dels contactes manté el cos sobre les guies. Programa: \texttt{estabilitat\_3d.py} (carpeta del projecte).
+
+\paragraph{Resultats.} Els valors propis instantanis de $\mathsf A(X)$ són complexos amb part real negativa a tot el recorregut:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+$X$ [cm] & 4 & 10 & 18 & 25\\
+\midrule
+valors propis $[\mathrm{m^{-1}}]$ & $-15{,}1\pm37{,}4\,i$ & $-7{,}9\pm28{,}0\,i$ & $-7{,}8\pm27{,}9\,i$ & $-18{,}7\pm40{,}8\,i$\\
+$\sqrt{\det\mathsf A}$ $[\mathrm{m^{-1}}]$ & 40,3 & 29,1 & 29,0 & 44,9\\
+$K$ heurístic \eqref{eq:K} $[\mathrm{m^{-1}}]$ & 38,0 & 27,7 & 27,8 & 43,0\\
+\bottomrule
+\end{tabular}
+\end{center}
+La matriu fonamental entre $X_0=\ensuremath{2\,\mathrm{cm}}$ i $X_1=0{,}9\,x_{\mathrm{crit}}\simeq\ensuremath{25\,\mathrm{cm}}$ té valors singulars $0{,}246$ i $0{,}032$ i determinant $0{,}0079$ (que coincideix amb $\exp\int\operatorname{tr}\mathsf A\,\dd X$, fórmula de Liouville). Els exponents de Lyapunov d'interval finit són $-6{,}1$ i $-14{,}8\,\mathrm{m^{-1}}$, i l'amplificació transitòria màxima és $\|\Phi\|\simeq1{,}04$. Una inclinació o una guinyada inicial d'1\,mrad produeix un desplaçament lateral màxim d'uns $\ensuremath{0{,}016\,\mathrm{mm}}$, i al final del recorregut ha disminuït aproximadament un factor 5. La integració del sistema no lineal amb pertorbacions de 5 i 20\,mrad dona el mateix comportament (respostes finals proporcionals a les lineals).
+
+\paragraph{Interpretació.} (i)~El nombre d'ona $\sqrt{\det\mathsf A}$ coincideix amb el $K$ del model heurístic amb una diferència del 4--6\,\% entre 4 i 25\,cm (que arriba al 8,5\,\% a 2\,cm), de manera que aquell model captura bé la freqüència espacial de l'oscil·lació lateral. (ii)~En canvi, el model heurístic és conservatiu ($\det\Phi=1$) i no reprodueix l'esmorteïment: la cinemàtica tridimensional completa (sense aproximacions geomètriques) amb dos contactes adherents fa que les pertorbacions de guinyada i d'inclinació \emph{decreixin} en el sentit del moviment, tot i que no hi ha cap dissipació d'energia. És un efecte típic de les restriccions no holònomes, i depèn del sentit: en recórrer el camí cap enrere les mateixes pertorbacions creixerien. (iii)~Dins del mode adherent, la branca simètrica del doble con de l'exemple és, per tant, linealment estable davant de pertorbacions laterals, de guinyada i d'inclinació al llarg de tot el recorregut calculat. Aquest resultat suposa que tots dos contactes es mantenen ($N_\pm>0$) i que el fregament disponible permet l'adherència durant la pertorbació; no s'ha comprovat la factibilitat de les forces en la configuració pertorbada ni s'ha estudiat el règim amb lliscament, que requeririen la llei de contacte i el tractament no suau de les seccions anteriors. Tampoc no és una anàlisi de Floquet en sentit estricte, perquè la trajectòria no és periòdica: els exponents de Lyapunov d'interval finit en són l'equivalent.
+
 \subsection{Què demostra i què no demostra el model lateral reduït}
 
 L'equació lateral aproximada de les seccions anteriors és
@@ -1960,6 +2037,8 @@ Per exemple, només si $K_f(X)$ varia lentament en comparació amb la seva escal
 \end{equation}
 Aquesta expressió és una aproximació espacial i només és vàlida quan $K_f>0$ i $|K_f'|\ll K_f^2$. El seu ús no substitueix la linealització de Newton--Euler.
 
+Comprovació de dimensions: a \eqref{eq:general-lateral-K}, $m$ és adimensional i $X\tan\beta\,\rho$ té unitats de $\mathrm{m^2}$, de manera que $K_f^2$ té unitats de $\mathrm{m^{-2}}$ i $K_f$ és un nombre d'ona, com cal perquè $Y''+K_f^2Y=0$ sigui homogènia. Pel que fa a la hipòtesi de variació lenta, per al doble con de l'exemple numèric ($K_f=K$ de \eqref{eq:K}) el paràmetre $\varepsilon(X)=|K'|/K^2$ val $0{,}67$ a $X=\ensuremath{1\,\mathrm{cm}}$, $0{,}23$ a \ensuremath{5\,\mathrm{cm}}, s'anul·la cap a $X\simeq\ensuremath{14\,\mathrm{cm}}$ (on $K\simeq\ensuremath{27\,\mathrm{m^{-1}}}$ és mínim) i torna a créixer fins a $0{,}68$ a \ensuremath{27\,\mathrm{cm}}. Només es compleix $\varepsilon<0{,}1$ aproximadament entre 9 i \ensuremath{19\,\mathrm{cm}}. A més, entre $X=\ensuremath{2\,\mathrm{cm}}$ i $0{,}9\,x_{\mathrm{crit}}$ la fase $\int K\,\dd X$ només avança unes $1{,}2$ oscil·lacions completes. Per tant, en aquest exemple la hipòtesi de variació lenta \emph{no} es compleix al principi ni al final del recorregut, i \eqref{eq:wkb-lateral} només és orientativa a la part central.
+
 \subsection{Bifurcacions i pèrdua de règim}
 
 En variar els paràmetres, la solució simètrica pot deixar d'existir o deixar de ser admissible per mecanismes diferents. Cal separar-los:
@@ -1972,6 +2051,8 @@ En variar els paràmetres, la solució simètrica pot deixar d'existir o deixar 
  \item \textbf{Inestabilitat dinàmica:} un valor propi de la matriu variacional creua el llindar d'estabilitat, o un multiplicador de Floquet surt del cercle unitat.
 \end{enumerate}
 Aquests esdeveniments no són equivalents i poden aparèixer en ordres diferents. Una classificació científica completa hauria de determinar quina frontera s'assoleix primer per a cada conjunt de paràmetres.
+
+\paragraph{Ordre en l'exemple cònic.} Per al doble con de l'exemple numèric (secció~\ref{sec:exemple-numeric}) es pot dir quin mecanisme s'assoleix primer dins del model simètric: (1)~$\Pi_{\mathrm g}=A\cos\theta\simeq0{,}107\ll1$, de manera que la tangència no es perd; (2)~$X$ és lineal en $y$ i $X_y>0$ a tot arreu; (3)~$N$ es manté entre $0{,}538\,Mg$ i $0{,}543\,Mg$, lluny de zero; (4)~el lliscament només apareix si $\mu_s<0{,}087$--$0{,}090$; (6)~no hi ha cap equilibri, perquè $s<0$ constant, i el càlcul 3D de la secció~\ref{sec:estabilitat-3d-explicita} mostra que les pertorbacions laterals s'esmorteeixen en el mode adherent. Per tant, amb coeficients de fregament habituals, el primer esdeveniment és el (5): el cos s'acosta al límit geomètric $x_{\mathrm{crit}}$, on els contactes arribarien als vèrtexs i el cos passaria entre les guies. En el model ideal, però, aquest límit només s'assoleix asimptòticament (el temps per arribar-hi divergeix, secció~\ref{sec:limits-geometrics}), de manera que el cos s'hi acosta sense arribar-hi; a la pràctica, les guies d'un aparell real s'acaben abans i el moviment acaba quan el cos arriba a l'extrem de les guies. Si $\mu_s<0{,}087$, el primer esdeveniment seria la transició adherència--lliscament (4), a l'entorn de $x\simeq0{,}8\,x_{\mathrm{crit}}$. Per a altres perfils i paràmetres, l'ordre s'ha de recalcular.
 
 % ------------------------------------------------------------------
 \section{Transicions entre rodolament, lliscament i pèrdua de contacte}
@@ -2154,6 +2235,8 @@ Dins de les hipòtesis especificades, el treball desenvolupa els resultats segü
  \item El càlcul del tensor d'inèrcia per a una densitat axisimètrica general i la separació entre trajectòria geomètrica i evolució temporal.
  \item Una formulació tridimensional explícita amb funció de suport, separació signada, Newton--Euler, contacte unilateral i cons de fricció.
  \item La identificació de dues dificultats diferents del problema tridimensional: la restricció cinemàtica forta del rodolament simultani i la indeterminació del repartiment de forces entre dos contactes.
+ \item La resolució explícita, per al doble con de l'exemple, del problema de factibilitat del fregament amb dos contactes: el repartiment que minimitza el fregament dona $\mu_{\mathrm{crit}}\simeq0{,}087$, inferior al $0{,}090$ del repartiment simètric amb fregament només longitudinal (secció~\ref{sec:factibilitat}).
+ \item El càlcul explícit de la matriu variacional tridimensional de la branca simètrica del doble con amb dos contactes adherents (secció~\ref{sec:estabilitat-3d-explicita}): les pertorbacions de guinyada, inclinació i desplaçament lateral s'esmorteeixen en el sentit del moviment (exponents de Lyapunov d'interval finit de $-6$ i $-15\,\mathrm{m^{-1}}$), amb un nombre d'ona que coincideix amb el del model lateral heurístic, que en canvi no reprodueix l'esmorteïment.
 \end{enumerate}
 Aquests resultats són demostracions o formulacions condicionades per les hipòtesis que s'han indicat. No s'han verificat experimentalment en aquest document i no s'han de presentar com a fets mesurats.
 
@@ -2161,7 +2244,7 @@ Aquests resultats són demostracions o formulacions condicionades per les hipòt
 
 Les línies següents necessiten càlculs addicionals, comparació bibliogràfica i, eventualment, experiments:
 \begin{enumerate}
- \item \textbf{Estabilitat transversal completa:} obtenir la matriu variacional explícita de la branca simètrica per a famílies concretes $f(y;\boldsymbol\lambda)$ i determinar els exponents de Lyapunov o multiplicadors de Floquet.
+ \item \textbf{Estabilitat transversal completa:} la matriu variacional explícita i els exponents de Lyapunov d'interval finit s'han calculat per al doble con en el mode adherent (secció~\ref{sec:estabilitat-3d-explicita}); queda estendre el càlcul a famílies concretes $f(y;\boldsymbol\lambda)$, comprovar-ne la factibilitat de forces i incloure els modes amb lliscament.
  \item \textbf{Selecció de forces en dos contactes:} determinar si la simetria, la microdeformació o una llei de contacte específica selecciona un repartiment únic de $N_i$ i $\mathbf T_i$; comparar els límits de rigidesa elevada.
  \item \textbf{Fronteres de lliscament:} calcular $\mu_{\mathrm{crit}}$ i les transicions AA, AL, LA i LL per a perfils no cònics i comprovar-ne la robustesa.
  \item \textbf{Bifurcacions geomètriques:} classificar els plecs $X_y=0$, les pèrdues de tangència i les separacions de contacte, i determinar l'ordre en què apareixen.
@@ -2185,7 +2268,7 @@ La distribució de massa no altera la trajectòria geomètrica de la branca idea
 
 La formulació tridimensional introdueix la configuració $q=(\mathbf c,Q)$, la funció de suport del cos, la separació signada respecte de cada guia i les equacions completes de Newton--Euler. Les condicions unilaterals de contacte i les lleis de Coulomb mostren que el sistema és híbrid i no suau. El rodatge simultani en dos punts imposa una cinemàtica instantània molt restrictiva: el sòlid gira al voltant de la recta que uneix els contactes. Alhora, les forces individuals poden no quedar determinades per les equacions globals de balanç, fet que impedeix extrapolar sense més les expressions simètriques a una configuració tridimensional pertorbada.
 
-La teoria d'estabilitat s'ha de separar en estabilitat longitudinal de la branca reduïda i estabilitat tridimensional de la solució completa. Per al segon problema cal linealitzar les equacions de contacte en cada mode, tractar les transicions mitjançant eines de dinàmica no suau i especificar una llei de contacte que resolgui la indeterminació de forces. Els models elàstics i dissipatius permeten incorporar la deformació, el microlliscament, la resistència al rodolament i els impactes, però necessiten paràmetres materials mesurats.
+La teoria d'estabilitat s'ha de separar en estabilitat longitudinal de la branca reduïda i estabilitat tridimensional de la solució completa. Per al doble con de l'exemple, el càlcul explícit de la matriu variacional amb dos contactes adherents mostra que les pertorbacions laterals, de guinyada i d'inclinació s'esmorteeixen en el sentit del moviment (exponents de Lyapunov de $-6$ i $-15\,\mathrm{m^{-1}}$), amb el nombre d'ona que predeia el model lateral heurístic però amb un esmorteïment que aquest no conté. Per al segon problema cal linealitzar les equacions de contacte en cada mode, tractar les transicions mitjançant eines de dinàmica no suau i especificar una llei de contacte que resolgui la indeterminació de forces. Els models elàstics i dissipatius permeten incorporar la deformació, el microlliscament, la resistència al rodolament i els impactes, però necessiten paràmetres materials mesurats.
 
 En conseqüència, el document ofereix una ampliació analítica i un marc general de recerca, però encara no presenta una solució tancada del problema tridimensional per a tot perfil ni dades experimentals. Les línies amb més potencial són el càlcul explícit de l'estabilitat transversal per a famílies concretes de perfils, la determinació de les fronteres entre rodolament i lliscament, la selecció constitutiva de les forces en els dos contactes i la validació experimental simultània de trajectòries, orientacions i reaccions. La novetat científica haurà de defensar-se mitjançant teoremes o prediccions contrastables que vagin més enllà dels resultats ja publicats.
 
@@ -2238,6 +2321,21 @@ K. P. M. Hoang i D. V. Nguyen,
 \textit{Spheroid rolling up on diverging inclines},
 preprint, arXiv:2608.19541 (20 d'agost de 2026).
 \href{https://arxiv.org/abs/2608.19541}{https://arxiv.org/abs/2608.19541}.
+
+\bibitem{gallitto2011}
+A. Agliolo Gallitto i E. Fiordilino,
+\textit{The double cone: a mechanical paradox or a geometrical constraint?},
+\emph{Physics Education}, vol. 46, núm. 6, p. 682--684 (2011).
+\href{https://doi.org/10.1088/0031-9120/46/6/002}{https://doi.org/10.1088/0031-9120/46/6/002}.
+
+\bibitem{balta2002}
+N. Balta,
+\textit{New versions of the rolling double cone},
+\emph{The Physics Teacher}, vol. 40, núm. 3, p. 156--157 (2002).
+
+\bibitem{goldstein}
+H. Goldstein, C. Poole i J. Safko,
+\emph{Classical Mechanics}, 3a ed., Addison-Wesley (2002).
 
 \end{thebibliography}
 

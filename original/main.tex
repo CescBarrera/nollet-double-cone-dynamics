@@ -186,9 +186,9 @@
 \pagenumbering{roman}
 \section*{Resum}
 \addcontentsline{toc}{section}{Resum}
-El doble con de Nollet és un dispositiu en què un cos bicònic pot avançar cap a la zona més ampla d'unes guies divergents mentre el seu centre de masses baixa. L'efecte no contradiu la conservació de l'energia: l'altura del centre de masses depèn tant de la inclinació de les guies com de la separació entre aquestes i de la geometria del con.
+El doble con de Nollet és un dispositiu en què un doble con pot avançar cap a la zona més ampla d'unes guies divergents mentre el seu centre de masses baixa. L'efecte no contradiu la conservació de l'energia: l'altura del centre de masses depèn tant de la inclinació de les guies com de la separació entre aquestes i de la geometria del con.
 
-En aquest treball es formula la geometria de contacte per a dues guies rectes, simètriques i inclinades. A partir de la condició de tangència s'obté la trajectòria exacta del centre de masses i la condició angular que determina si aquest puja, baixa o manté una altura constant. S'estudia després la dinàmica ideal de rodatge sense lliscament mitjançant la conservació de l'energia, les equacions de Lagrange i el formalisme hamiltonià. També es recupera el càlcul del fregament estàtic necessari per mantenir el rodatge, formulant explícitament les forces als dos contactes i la condició de Coulomb dins d'un model idealitzat de guies. Finalment, es proposa un model cinemàtic simplificat per descriure petites desviacions laterals i se n'expliciten les limitacions.
+En aquest treball es formula la geometria de contacte per a dues guies rectes, simètriques i inclinades. A partir de la condició de tangència s'obté en forma tancada (exacta dins del model idealitzat) la trajectòria del centre de masses i la condició angular que determina si aquest puja, baixa o manté una altura constant. S'estudia després la dinàmica ideal de rodatge sense lliscament mitjançant la conservació de l'energia, les equacions de Lagrange i el formalisme hamiltonià. També es recupera el càlcul del fregament estàtic necessari per mantenir el rodatge, formulant explícitament les forces als dos contactes i la condició de Coulomb dins d'un model idealitzat de guies. S'avalua el fregament requerit en un exemple numèric concret. Finalment, es proposa un model cinemàtic heurístic per descriure petites desviacions laterals i se n'expliciten les limitacions.
 
 
 
@@ -206,7 +206,7 @@ En aquest treball es formula la geometria de contacte per a dues guies rectes, s
 % ------------------------------------------------------------------
 \section{Introducció i plantejament del problema}
 
-El doble con de Nollet és un exemple clàssic de mecànica en què el moviment aparent del cos pot induir a una interpretació equivocada. Quan es col·loca sobre dues guies que divergeixen en el sentit del moviment, el cos pot desplaçar-se cap a una zona més elevada de les guies i, alhora, fer baixar el seu centre de masses. La clau és que el punt de contacte s'acosta progressivament als extrems cònics i el radi efectiu de rodatge disminueix. Aquest problema s'ha tractat des de perspectives geomètriques i dinàmiques en la bibliografia especialitzada \cite{cortes2011,gandhi2005}.
+El doble con de Nollet és un exemple clàssic de mecànica en què el moviment aparent del cos pot induir a una interpretació equivocada. Quan es col·loca sobre dues guies que divergeixen en el sentit del moviment, el cos pot desplaçar-se cap a una zona més elevada de les guies i, alhora, fer baixar el seu centre de masses. La clau és que el punt de contacte s'acosta progressivament als extrems cònics i el radi efectiu de rodatge disminueix. Aquest problema s'ha tractat des de perspectives geomètriques i dinàmiques en la bibliografia especialitzada \cite{cortes2011,gandhi2005,gallitto2011,balta2002,deluca2011}. El tractament de les lligadures amb multiplicadors i de la dinàmica del sòlid rígid segueix el plantejament estàndard de la mecànica analítica \cite{goldstein}.
 
 \begin{figure}[H]
   \centering
@@ -214,7 +214,7 @@ El doble con de Nollet és un exemple clàssic de mecànica en què el moviment 
   \caption{Esquemes del doble con i de la geometria de contacte amb les guies (crèdit gràfic: Cortés i Cortés-Poza, 2011) \cite{cortes2011}.}
 \end{figure}
 
-L'objectiu és obtenir una descripció coherent de la geometria i de la dinàmica del sistema, explicitant en cada etapa les hipòtesis que permeten reduir el problema. La part geomètrica es tracta de manera exacta dins del model de guies rectes i simètriques. La part dinàmica assumeix un cos rígid homogeni i rodatge ideal sense lliscament.
+L'objectiu és obtenir una descripció coherent de la geometria i de la dinàmica del sistema, explicitant en cada etapa les hipòtesis que permeten reduir el problema. La part geomètrica es resol analíticament, sense aproximacions addicionals, dins del model idealitzat de guies rectes i simètriques. La part dinàmica assumeix un cos rígid homogeni i rodatge ideal sense lliscament.
 
 \subsection{Hipòtesis i sistema de coordenades}
 
@@ -224,7 +224,7 @@ S'adopta un sistema cartesià $(x,y,z)$ en què $z$ és vertical i positiu cap a
   \bigl(u,\,\pm u\tan\beta,\,u\tan\theta\bigr),
   \label{eq:rails}
 \end{equation}
-on $\beta$ és el semiangle de divergència de les guies i $\theta$ n'és la inclinació respecte de l'horitzontal. Aquesta convenció coincideix amb la de la figura 1: $\theta$ és l'angle que forma una guia amb l'horitzontal en la vista lateral, mentre que $\beta$ mesura la seva divergència respecte de l'eix de simetria en la vista frontal. Es consideren semirectes amb $u\geq0$. El paràmetre $u$ coincideix amb la coordenada horitzontal del punt de contacte sobre cada guia.
+on $\beta$ és el semiangle de divergència de les guies i $\theta$ n'és la inclinació respecte de l'horitzontal. Aquesta convenció coincideix amb la de la figura 1: $\theta$ és l'angle que forma una guia amb l'horitzontal en la vista lateral, mentre que $\beta$ mesura la seva divergència respecte de l'eix de simetria en la vista en planta (des de dalt), és a dir, és l'angle que forma la projecció de cada guia sobre el pla horitzontal. Es consideren semirectes amb $u\geq0$. El paràmetre $u$ coincideix amb la coordenada horitzontal del punt de contacte sobre cada guia.
 
 El doble con està format per dos cons circulars rectes, idèntics i units per la base. El radi màxim és $R_0$ i l'angle entre una generatriu i l'eix de simetria és $\alpha$. La seva longitud axial total és $2H$, amb
 \begin{equation}
@@ -267,7 +267,10 @@ $z_{\CM}$ & Altura del centre de masses.\\
 $A$ & Producte geomètric $A=\tan\beta\tan\alpha$.\\
 $\delta$ & Angle auxiliar definit per $\sin\delta=A\cos\theta$.\\
 $\eta,\zeta$ & Components adimensionals del vector del centre de masses al contacte.\\
-$\rho_c$ & Radi de la secció al contacte i distància del centre de masses al contacte.\\
+$\rho_c$ & Radi de la secció del con que toca la guia (distància, en el pla transversal $(x,z)$, de l'eix al contacte).\\
+$D(x)$ & $R_0-Ax$: radi de la secció situada a la coordenada axial $y=x\tan\beta$; $D=(1+\eta A)\rho_c$.\\
+$a$ & Acceleració horitzontal del centre de masses, $a=\ddot x$.\\
+$\ell_x,\ell_\chi$ & Coeficients de la lligadura de rodatge en les equacions amb multiplicador.\\
 $\kappa$ & Factor de normalització de la direcció de les guies.\\
 $\Delta$ & Factor geomètric $\Delta=\eta\tan\theta-\zeta$.\\
 $N,T$ & Mòduls de la normal i de la tracció tangencial a cada contacte.\\
@@ -380,9 +383,9 @@ Substituint aquesta relació a \eqref{eq:rho-contact-xr} i aïllant el radi de c
   \label{eq:rho-effective}
 \end{equation}
 \end{samepage}
-Aquesta és la distància entre el centre de masses i el punt de contacte en el pla $(x,z)$, i no s'ha de confondre amb $R_0-Ax$, que correspon a l'expressió abans d'eliminar la coordenada $x_r$ del contacte.
+És el mateix radi $\rho_c$ de \eqref{eq:rho-contact-xr}, ara expressat en funció de $x$: el radi de la secció que toca la guia, que coincideix amb la distància, en el pla transversal $(x,z)$, entre l'eix del con i el contacte (no amb la distància tridimensional entre el centre de masses i el contacte). No s'ha de confondre amb $D(x):=R_0-Ax$, que és el radi d'una altra secció, la situada a la coordenada axial $y=x\tan\beta$; tots dos es relacionen per $D=(1+\eta A)\rho_c$.
 
-\subsection{Trajectòria exacta del centre de masses}
+\subsection{Trajectòria del centre de masses}
 
 Com que $z_r=x_r\tan\theta$ i $z_r-z=\zeta\rho_c$, l'altura del centre de masses és
 \begin{equation}
@@ -621,7 +624,7 @@ Amb les coordenades generalitzades $q_1=x$ i $q_2=\chi$, el Lagrangià és
   +\frac12I_y\dot\chi^2-U(x).
   \label{eq:lagrangian-free}
 \end{equation}
-Definim $D(x)=R_0-Ax$ i $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqref{eq:rolling-constraint} es pot escriure com
+Fem servir $D(x)=R_0-Ax$ i definim $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqref{eq:rolling-constraint} es pot escriure com
 \begin{equation}
   B\,\dd x-D(x)\,\dd\chi=0.
   \label{eq:nonholonomic-form}
@@ -632,9 +635,9 @@ Definim $D(x)=R_0-Ax$ i $B=(1+\eta A)\sqrt{1+s^2}$. La lligadura de rodatge \eqr
 Les equacions de Lagrange amb multiplicador $\lambda$ són
 \begin{equation}
   \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial\dot q_i}\right)
-  -\frac{\partial L}{\partial q_i}=\lambda a_i,
+  -\frac{\partial L}{\partial q_i}=\lambda \ell_i,
 \end{equation}
-on $a_x=B$ i $a_\chi=-D(x)$. Per a la coordenada de gir,
+on $\ell_x=B$ i $\ell_\chi=-D(x)$ (s'usa $\ell_i$ per no confondre aquests coeficients amb l'acceleració $a$ ni amb el paràmetre geomètric $A$). Per a la coordenada de gir,
 \begin{equation}
   I_y\ddot\chi=-\lambda D(x).
   \label{eq:lagrange-chi}
@@ -649,9 +652,9 @@ Derivant la lligadura de rodatge,
   \ddot\chi=B\frac{\ddot{x}D(x)+A\dot{x}^{\,2}}{D(x)^2}.
   \label{eq:chi-acceleration}
 \end{equation}
-Substituint \eqref{eq:chi-acceleration} a \eqref{eq:lagrange-chi} i després a \eqref{eq:lagrange-x}, s'obté exactament l'equació \eqref{eq:acceleration}. Això confirma la consistència entre el tractament amb energia i el tractament amb multiplicadors dins de les hipòtesis del model.
+Substituint \eqref{eq:chi-acceleration} a \eqref{eq:lagrange-chi} i després a \eqref{eq:lagrange-x}, s'obté l'equació \eqref{eq:acceleration}. Això és una comprovació de coherència interna entre el tractament amb energia i el tractament amb multiplicadors, vàlida només dins de les hipòtesis del model; no és una validació experimental.
 
-El multiplicador també permet identificar el parell generalitzat associat a la lligadura: $Q_\chi=\lambda a_\chi=-\lambda D$. Si es defineix una força tangencial equivalent $F_{\mathrm{rod}}$ mitjançant el parell $Q_\chi=F_{\mathrm{rod}}\rho_c$, aleshores
+El multiplicador també permet identificar el parell generalitzat associat a la lligadura: $Q_\chi=\lambda \ell_\chi=-\lambda D$. Si es defineix una força tangencial equivalent $F_{\mathrm{rod}}$ mitjançant el parell $Q_\chi=F_{\mathrm{rod}}\rho_c$, aleshores
 \begin{equation}
   F_{\mathrm{rod}}=-\lambda(1+\eta A).
   \label{eq:equivalent-force}
@@ -712,8 +715,11 @@ Per resoldre aquest sistema introduïm
 \end{equation}
 Amb les expressions $\eta=\sin(\theta-\delta)$ i $\zeta=-\cos(\theta-\delta)$, es comprova que
 \begin{equation}
-  \Delta=\frac{\cos\delta}{\cos\theta}>0.
+  \Delta=\sin(\theta-\delta)\tan\theta+\cos(\theta-\delta)
+  =\frac{\sin(\theta-\delta)\sin\theta+\cos(\theta-\delta)\cos\theta}{\cos\theta}
+  =\frac{\cos\delta}{\cos\theta}>0,
 \end{equation}
+on s'ha fet servir $\cos(a-b)=\cos a\cos b+\sin a\sin b$ amb $a=\theta$ i $b=\theta-\delta$.
 Aïllant les dues forces de les equacions \eqref{eq:newton-x-friction} i \eqref{eq:newton-z-friction}, obtenim
 \begin{align}
   \boxed{
@@ -761,7 +767,7 @@ sempre que es mantinguin els dos contactes. En general, el màxim de \eqref{eq:m
     =\kappa\cos\alpha\,|\eta|.
     \label{eq:mu-critical-limit}
   \end{equation}
-  Amb la mateixa hipòtesi asimptòtica, també es pot comprovar el comportament de la
+  Amb la mateixa hipòtesi asimptòtica, s'obté també el comportament de la
   reacció normal. Substituint $\ddot{x}\to0$ a l'expressió (\ref{eq:normal-force-friction}),
   s'obté
   \[
@@ -787,7 +793,7 @@ sempre que es mantinguin els dos contactes. En general, el màxim de \eqref{eq:m
 
 \subsubsection*{Relació amb el multiplicador de Lagrange}
 
-Es pot comprovar la coherència amb el tractament anterior. El vector de posició del centre de masses a cada punt de contacte és
+Comprovem ara la coherència amb el tractament anterior. El vector de posició del centre de masses a cada punt de contacte és
 \begin{equation}
   \mathbf r_{\pm}=\bigl(\eta\rho_c,\,\pm x_r\tan\beta,\,\zeta\rho_c\bigr).
 \end{equation}
@@ -808,6 +814,25 @@ Aquesta relació mostra explícitament per què $F_{\mathrm{rod}}$ no s'ha de co
 \begin{resultatbox}
   \textbf{Resultat sobre el fregament.} Dins del model de contacte lineal simètric, les equacions \eqref{eq:normal-force-friction} i \eqref{eq:tangential-force-friction} determinen les forces locals als dos rails, i \eqref{eq:mu-required} dona el coeficient estàtic que exigeix cada posició. Per a un valor numèric cal fixar els angles i les condicions inicials i maximitzar aquesta demanda al llarg del recorregut.
 \end{resultatbox}
+
+\subsection{Exemple numèric}\label{sec:exemple-numeric}
+
+Per donar ordres de magnitud, considerem un joc de paràmetres semblant al d'un aparell de demostració (valors il·lustratius, no mesurats): $R_0=\ensuremath{3\,\mathrm{cm}}$, semilongitud de cada con $H=\ensuremath{7{,}5\,\mathrm{cm}}$ (és a dir, $\tan\alpha=R_0/H=0{,}4$, $\alpha\simeq21{,}8^\circ$), $\beta=15^\circ$ i $\theta=3^\circ$. Amb aquests valors,
+\[
+  A=\tan\beta\tan\alpha\simeq0{,}1072,\qquad
+  \delta\simeq6{,}14^\circ,\qquad
+  s=\tan(\theta-\delta)\simeq-0{,}0549,
+\]
+de manera que $\tan\theta\simeq0{,}052<A$ i el centre de masses baixa mentre el cos avança. A més, $\eta\simeq-0{,}0549$, $\zeta\simeq-0{,}9985$, $\kappa\simeq1{,}037$, $x_{\mathrm{crit}}=R_0/A\simeq\ensuremath{28{,}0\,\mathrm{cm}}$ i $x_{\min}=-\eta R_0\simeq\ensuremath{1{,}6\,\mathrm{mm}}$.
+
+Si el cos es deixa anar des del repòs a $x_0=x_{\min}$, les equacions \eqref{eq:velocity-release}, \eqref{eq:acceleration} i \eqref{eq:mu-required}, avaluades numèricament sobre tot l'interval $[x_0,x_{\mathrm{crit}})$, donen:
+\begin{itemize}
+  \item el coeficient requerit comença en $\mu_{s,\mathrm{req}}(x_0)\simeq0{,}012$, assoleix el màxim $\mu_{s,\mathrm{crit}}\simeq0{,}090$ a $x\simeq0{,}80\,x_{\mathrm{crit}}$ (on el cos ja frena, $\ddot x\simeq\ensuremath{-0{,}38\,\mathrm{m/s^2}}$) i tendeix al valor límit $\kappa\cos\alpha\,|\eta|\simeq0{,}053$ de \eqref{eq:mu-critical-limit};
+  \item la normal a cada contacte es manté gairebé constant, entre $0{,}538\,Mg$ i $0{,}543\,Mg$, de manera que no hi ha perill de pèrdua de contacte;
+  \item la velocitat horitzontal màxima és $\dot x\simeq\ensuremath{0{,}26\,\mathrm{m/s}}$, a $x\simeq\ensuremath{13{,}7\,\mathrm{cm}}$, i el cos triga uns \ensuremath{0{,}87\,\mathrm{s}} a arribar a $x_{\mathrm{crit}}/2$;
+  \item fins a $x=0{,}9\,x_{\mathrm{crit}}$ el centre de masses baixa uns \ensuremath{13{,}7\,\mathrm{mm}} mentre el punt de contacte puja uns \ensuremath{13{,}2\,\mathrm{mm}} al llarg de les guies (pujada calculada a l'abscissa del contacte, $x_r$ passa de 0 a $25{,}2$\,cm).
+\end{itemize}
+Com que els coeficients de fregament estàtic habituals entre fusta o metall i una guia metàl·lica són clarament superiors a $0{,}09$, el model prediu rodatge sense lliscament en aquest cas. L'exemple també il·lustra l'observació anterior: el màxim de la demanda de fregament no és al final del recorregut.
 
 % ------------------------------------------------------------------
 \section{Formulació hamiltoniana i espai de fases}
@@ -883,7 +908,7 @@ Un punt fix de l'espai de fases ha de satisfer simultàniament $\dot x=0$ i $\do
 % ------------------------------------------------------------------
 \section{Model cinemàtic de petites desviacions laterals}
 
-A continuació s'estudia una extensió simplificada en què el centre de masses presenta un petit desplaçament lateral $Y$ respecte del pla de simetria. Aquesta part no forma part de la solució exacta del moviment simètric: és un model cinemàtic aproximat per explorar com la diferència entre les velocitats de contacte pot induir un gir en planta.
+A continuació s'estudia una extensió simplificada en què el centre de masses presenta un petit desplaçament lateral $Y$ respecte del pla de simetria. Aquesta part no forma part de la solució analítica del moviment simètric: és un model cinemàtic heurístic per explorar com la diferència entre les velocitats de contacte pot induir un gir en planta.
 
 \subsection{Diferència de velocitats als contactes}
 
@@ -901,11 +926,11 @@ Si $\dot\chi$ és la velocitat angular de gir, les velocitats tangencials corres
 \end{equation}
 La diferència és
 \begin{equation}
-  \Delta v=v_R-v_L\simeq2\dot\chi Y\tan\alpha.
+  v_R-v_L\simeq2\dot\chi Y\tan\alpha.
 \end{equation}
-En un model de rodament diferencial, això condueix a la velocitat de guinyada aproximada
+Per analogia heurística amb un vehicle de tracció diferencial (dues rodes que no llisquen, separades una distància $2d$), això condueix a la velocitat de guinyada aproximada
 \begin{equation}
-  \dot\psi\simeq-\frac{\Delta v}{2d}
+  \dot\psi\simeq-\frac{v_R-v_L}{2d}
   =-\frac{\dot\chi\tan\alpha}{x\tan\beta}Y.
   \label{eq:yaw-rate}
 \end{equation}
@@ -962,13 +987,13 @@ Per a desviacions petites amb pendent lateral $|Y'|\ll1$, l'equació es linealit
 Com que $K^2(X)>0$ dins del domini geomètric per als angles positius, el terme lineal té signe restaurador en aquest model. Això suggereix una tendència a oscil·lacions laterals petites, però no constitueix per si sol una demostració d'estabilitat del sòlid rígid complet.
 
 \begin{avisbox}
-  \textbf{Abast del model lateral.} Les expressions d'aquesta secció pressuposen petits desplaçaments, contactes simultanis a les dues guies i una descripció de tipus rodament diferencial. No incorporen la redistribució de les forces normals, possibles pèrdues de contacte ni tots els graus de llibertat d'orientació del cos. Per això, l'equació \eqref{eq:lateral-nonlinear} s'ha d'interpretar com un model cinemàtic reduït, no com una equació completa de Newton--Euler per al sistema tridimensional.
+  \textbf{Abast del model lateral.} Les expressions d'aquesta secció pressuposen petits desplaçaments, contactes simultanis a les dues guies i una descripció de tipus rodatge diferencial. No incorporen la redistribució de les forces normals, possibles pèrdues de contacte ni tots els graus de llibertat d'orientació del cos. Per això, l'equació \eqref{eq:lateral-nonlinear} s'ha d'interpretar com un model cinemàtic reduït i heurístic, no com una equació completa de Newton--Euler per al sistema tridimensional. En particular, l'analogia amb la tracció diferencial suposa que la guinyada la imposa la diferència de velocitats de contacte, com en un vehicle amb rodes que no llisquen; en el doble con, però, els dos contactes són sobre el mateix sòlid i la guinyada real resultaria de les equacions de moment angular amb les forces de contacte, que aquí no s'han escrit. Una comprovació mínima de coherència és dimensional: $K^2$ té unitats de $\mathrm{m}^{-2}$, com cal perquè $Y''+K^2Y=0$ sigui homogènia.
 \end{avisbox}
 
 % ------------------------------------------------------------------
 \section{Conclusions}
 
-La geometria de contacte explica el comportament aparentment paradoxal del doble con. La condició de tangència permet determinar exactament el desplaçament del centre de masses respecte dels punts de contacte i condueix a una trajectòria rectilínia,
+La geometria de contacte explica el comportament aparentment paradoxal del doble con. Dins del model idealitzat, la condició de tangència permet determinar analíticament el desplaçament del centre de masses respecte dels punts de contacte i condueix a una trajectòria rectilínia,
 \[
   z_{\CM}(x)=x\tan(\theta-\delta)+R_0\sec(\theta-\delta),
   \qquad \sin\delta=\tan\beta\tan\alpha\cos\theta.
@@ -979,9 +1004,9 @@ El criteri perquè el centre de masses baixi mentre el cos avança cap a la part
 \]
 En el cas d'igualtat, el potencial gravitatori és constant al llarg del recorregut i l'equilibri és neutre.
 
-En el model de sòlid rígid homogeni amb rodatge pur, el moment d'inèrcia respecte de l'eix del doble con és $I_y=3MR_0^2/10$. La lligadura de rodatge introdueix una massa efectiva dependent de la posició, que permet obtenir l'equació del moviment tant per conservació de l'energia com amb els formalisms de Lagrange i Hamilton. Les tres formulacions són consistents quan s'utilitza el radi de contacte correcte.
+En el model de sòlid rígid homogeni amb rodatge pur, el moment d'inèrcia respecte de l'eix del doble con és $I_y=3MR_0^2/10$. La lligadura de rodatge introdueix una massa efectiva dependent de la posició, que permet obtenir l'equació del moviment tant per conservació de l'energia com amb els formalismes de Lagrange i Hamilton. Dins de les hipòtesis del model (sòlid rígid, rodatge pur i guies ideals), les tres formulacions condueixen a la mateixa equació del moviment quan s'utilitza el radi de contacte correcte; això és una comprovació de coherència interna, no una validació experimental.
 
-El domini geomètric acaba a $x_{\mathrm{crit}}=R_0/(\tan\beta\tan\alpha)$, on el radi de contacte tendeix a zero. En el model ideal i per a energies que permeten l'aproximació al límit, aquest punt s'assoleix només asimptòticament. Pel que fa al fregament, els balanços de Newton als dos contactes permeten obtenir la normal i la tracció tangencial requerides i, mitjançant la llei de Coulomb, el coeficient estàtic necessari al llarg del recorregut. Aquest càlcul es basa en la idealització de les guies com a línies i en una tracció tangencial longitudinal; una descripció de rails reals amb secció finita podria requerir components de contacte addicionals. Finalment, l'estudi lateral ofereix una primera equació reduïda per a petites desviacions, però no constitueix una anàlisi completa de l'estabilitat tridimensional.
+El domini geomètric acaba a $x_{\mathrm{crit}}=R_0/(\tan\beta\tan\alpha)$, on el radi de contacte tendeix a zero. En el model ideal i per a energies que permeten l'aproximació al límit, aquest punt s'assoleix només asimptòticament. Pel que fa al fregament, els balanços de Newton als dos contactes permeten obtenir la normal i la tracció tangencial requerides i, mitjançant la llei de Coulomb, el coeficient estàtic necessari al llarg del recorregut. Per a un aparell típic ($R_0=\ensuremath{3\,\mathrm{cm}}$, $\alpha\simeq21{,}8^\circ$, $\beta=15^\circ$, $\theta=3^\circ$) el coeficient crític és $\mu_{s,\mathrm{crit}}\simeq0{,}09$ i s'assoleix abans del final del recorregut (secció~\ref{sec:exemple-numeric}). Aquest càlcul es basa en la idealització de les guies com a línies i en una tracció tangencial longitudinal; una descripció de rails reals amb secció finita podria requerir components de contacte addicionals. Finalment, l'estudi lateral ofereix una primera equació reduïda per a petites desviacions, però no constitueix una anàlisi completa de l'estabilitat tridimensional.
 
 \begin{resultatbox}
   \textbf{Idea física essencial:} el doble con no desafia la gravetat. La seva geometria fa que el centre de masses pugui baixar mentre els punts de contacte recorren unes guies que pugen i se separen.
@@ -1002,6 +1027,26 @@ S. C. Gandhi i C. J. Efthimiou,
 \textit{The ascending double cone: a closer look at a familiar demonstration},
 \emph{European Journal of Physics}, vol. 26, núm. 5, p. 681--694 (2005).
 \href{https://doi.org/10.1088/0143-0807/26/5/002}{https://doi.org/10.1088/0143-0807/26/5/002}.
+
+\bibitem{gallitto2011}
+A. Agliolo Gallitto i E. Fiordilino,
+\textit{The double cone: a mechanical paradox or a geometrical constraint?},
+\emph{Physics Education}, vol. 46, núm. 6, p. 682--684 (2011).
+\href{https://doi.org/10.1088/0031-9120/46/6/002}{https://doi.org/10.1088/0031-9120/46/6/002}.
+
+\bibitem{balta2002}
+N. Balta,
+\textit{New versions of the rolling double cone},
+\emph{The Physics Teacher}, vol. 40, núm. 3, p. 156--157 (2002).
+
+\bibitem{deluca2011}
+R. De Luca i S. Ganci,
+\textit{The uphill roller experiment and a variation on theme},
+\emph{European Journal of Physics}, vol. 32, p. 101--106 (2011).
+
+\bibitem{goldstein}
+H. Goldstein, C. Poole i J. Safko,
+\emph{Classical Mechanics}, 3a ed., Addison-Wesley (2002).
 
 \end{thebibliography}
 
